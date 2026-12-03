@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #09090b;
+    --bg-elevated: #131318;
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1aa;
+    --accent-orange: #ff5a1f;
+    --border-dark: #24242b;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, -apple-system, sans-serif;
+    color: #ffffff;
+    background-color: #09090b;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #09090b;
+    color: #ffffff;
+  }
+}
+
+.font-display-hero {
+  font-family: 'Jersey 20', sans-serif;
+  font-weight: 400;
+  font-size: clamp(3.25rem, 8.2vw, 7.25rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+.font-display-section {
+  font-family: 'Jersey 20', sans-serif;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 5.2vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+}
+
+.font-display-sub {
+  font-family: 'Jersey 20', sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1;
+}
+
+.dark-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+.card-minimal-shadow {
+  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.55);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}

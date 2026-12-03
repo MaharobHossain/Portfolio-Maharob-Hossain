@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /access-login2727
+
+Sitemap: /sitemap.xml

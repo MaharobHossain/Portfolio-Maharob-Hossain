@@ -1,0 +1,183 @@
+export interface AdminUser {
+  id: number;
+  email: string;
+  full_name: string;
+  is_admin: boolean;
+  created_at: string;
+}
+
+export interface ProjectGalleryImage {
+  id?: number;
+  image_url: string;
+  caption: string;
+  display_order: number;
+}
+
+export interface Project {
+  id: number;
+  title: string;
+  slug: string;
+  short_description: string;
+  full_description: string;
+  cover_image: string;
+  gallery_images: ProjectGalleryImage[];
+  technologies: string[];
+  github_url: string;
+  live_demo_url: string;
+  is_featured: boolean;
+  is_published: boolean;
+  display_order: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ProjectPayload {
+  title: string;
+  slug?: string;
+  short_description: string;
+  full_description: string;
+  cover_image?: string;
+  gallery_images?: ProjectGalleryImage[];
+  technologies: string[];
+  github_url?: string;
+  live_demo_url?: string;
+  is_featured: boolean;
+  is_published: boolean;
+  display_order: number;
+}
+
+export interface ServiceItem {
+  id: number;
+  title: string;
+  slug: string;
+  short_description: string;
+  full_description: string;
+  icon_or_image: string;
+  features: string[];
+  is_published: boolean;
+  display_order: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ServicePayload {
+  title: string;
+  slug?: string;
+  short_description: string;
+  full_description?: string;
+  icon_or_image?: string;
+  features: string[];
+  is_published: boolean;
+  display_order: number;
+}
+
+export interface Testimonial {
+  id: number;
+  client_name: string;
+  client_designation: string;
+  company_name: string;
+  content: string;
+  profile_image: string;
+  is_published: boolean;
+  display_order: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface TestimonialPayload {
+  client_name: string;
+  client_designation: string;
+  company_name?: string;
+  content: string;
+  profile_image?: string;
+  is_published: boolean;
+  display_order: number;
+}
+
+export interface ContactMessage {
+  id: number;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  is_read: boolean;
+  email_sent: boolean;
+  created_at: string;
+}
+
+export interface ContactPayload {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+}
+
+export interface ChatMessageItem {
+  id: number;
+  sender: 'visitor' | 'ai' | 'admin';
+  message: string;
+  created_at: string;
+}
+
+export interface ChatSession {
+  id: string;
+  visitor_name: string;
+  visitor_email: string;
+  is_resolved: boolean;
+  has_unread_visitor_message: boolean;
+  created_at: string;
+  updated_at: string;
+  messages: ChatMessageItem[];
+}
+
+export interface ChatSessionSummary {
+  id: string;
+  visitor_name: string;
+  visitor_email: string;
+  is_resolved: boolean;
+  has_unread_visitor_message: boolean;
+  message_count: number;
+  last_message: {
+    sender: 'visitor' | 'ai' | 'admin';
+    message: string;
+    created_at: string;
+  } | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface DashboardStats {
+  total_projects: number;
+  published_projects: number;
+  total_services: number;
+  published_services: number;
+  total_testimonials: number;
+  published_testimonials: number;
+  total_messages: number;
+  unread_messages: number;
+  total_chats: number;
+  unread_chats: number;
+}
+
+export interface PaginatedResponse<T> {
+  count: number;
+  next: string | null;
+  previous: string | null;
+  results: T[];
+}
+
+export interface UploadResponse {
+  url: string;
+  public_id: string;
+  storage: 'cloudinary' | 'local';
+}
+
+export interface ResumeDocument {
+  has_cv: boolean;
+  title: string;
+  file_url: string;
+  original_filename: string;
+  file_format: string;
+  storage: string;
+  updated_at: string | null;
+}
