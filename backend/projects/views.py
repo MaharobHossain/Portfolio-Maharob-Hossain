@@ -29,6 +29,10 @@ class ProjectViewSet(viewsets.ModelViewSet):
         if featured == "true":
             queryset = queryset.filter(is_featured=True)
 
+        show_on_home = self.request.query_params.get("show_on_home")
+        if show_on_home == "true":
+            queryset = queryset.filter(show_on_home=True)
+
         search = self.request.query_params.get("search", "").strip()
         if search:
             queryset = queryset.filter(

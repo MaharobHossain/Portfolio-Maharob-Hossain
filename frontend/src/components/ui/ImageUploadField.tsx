@@ -86,7 +86,7 @@ export function ImageUploadField({
               )}
               {isUploading ? 'Uploading...' : 'Upload Image'}
             </button>
-            <span className="text-xs text-[#666666]">PNG, JPG, WEBP, GIF up to 5 MB</span>
+            <span className="text-xs text-[#666666]">PNG, JPG, WEBP, GIF up to 20 MB</span>
           </div>
 
           <input

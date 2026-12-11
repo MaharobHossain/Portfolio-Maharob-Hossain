@@ -7,7 +7,7 @@ from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env")
+load_dotenv(BASE_DIR / ".env", override=not bool(os.getenv("KEEP_SHELL_ENV")))
 
 
 def get_env_bool(name: str, default: bool = False) -> bool:
@@ -191,8 +191,11 @@ CLOUDINARY_CLOUD_NAME = os.getenv("CLOUDINARY_CLOUD_NAME", "").strip()
 CLOUDINARY_API_KEY = os.getenv("CLOUDINARY_API_KEY", "").strip()
 CLOUDINARY_API_SECRET = os.getenv("CLOUDINARY_API_SECRET", "").strip()
 
-MAX_UPLOAD_SIZE_BYTES = 5 * 1024 * 1024  # 5 MB
+MAX_UPLOAD_SIZE_BYTES = 20 * 1024 * 1024  # 20 MB
 ALLOWED_IMAGE_FORMATS = {"JPEG", "PNG", "WEBP", "GIF"}
+MAX_VIDEO_SIZE_BYTES = 50 * 1024 * 1024  # 50 MB
+ALLOWED_VIDEO_EXTENSIONS = {".mp4", ".webm", ".mov", ".m4v"}
+DATA_UPLOAD_MAX_MEMORY_SIZE = 55 * 1024 * 1024
 
 # Email Configuration (SMTP in production, console fallback in local dev)
 EMAIL_HOST = os.getenv("EMAIL_HOST", "").strip()

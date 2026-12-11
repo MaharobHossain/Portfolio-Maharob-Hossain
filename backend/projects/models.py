@@ -23,10 +23,12 @@ class Project(models.Model):
     short_description = models.CharField(max_length=320)
     full_description = models.TextField()
     cover_image = models.URLField(max_length=600, blank=True)
+    video_url = models.URLField(max_length=700, blank=True)
     technologies = models.JSONField(default=list, blank=True)
     github_url = models.URLField(max_length=500, blank=True)
     live_demo_url = models.URLField(max_length=500, blank=True)
     is_featured = models.BooleanField(default=False, db_index=True)
+    show_on_home = models.BooleanField(default=False, db_index=True)
     is_published = models.BooleanField(default=True, db_index=True)
     display_order = models.PositiveIntegerField(default=0, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -37,6 +39,7 @@ class Project(models.Model):
         indexes = [
             models.Index(fields=["is_published", "display_order"]),
             models.Index(fields=["is_featured", "is_published"]),
+            models.Index(fields=["show_on_home", "is_published"]),
         ]
 
     def save(self, *args, **kwargs):

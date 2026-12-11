@@ -1,8 +1,6 @@
-import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ProjectCard } from '../components/ProjectCard';
-import { ProjectDetailModal } from '../components/ProjectDetailModal';
 import { ErrorState } from '../components/ui/ErrorState';
 import { CardSkeleton } from '../components/ui/LoadingState';
 import { Reveal } from '../components/ui/Reveal';
@@ -22,11 +20,12 @@ export function ProjectsSection({
   error,
   onRetry,
 }: ProjectsSectionProps) {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
-
-  const featuredProjects = projects.filter((p) => p.is_featured);
-  const leadFeatured = featuredProjects[0] || projects[0];
-  const remainingProjects = projects.filter((p) => p.id !== leadFeatured?.id).slice(0, 2);
+  const homepageProjects = projects.filter((p) => p.show_on_home);
+  const leadFeatured =
+    homepageProjects.find((p) => p.is_featured) || homepageProjects[0];
+  const remainingProjects = leadFeatured
+    ? homepageProjects.filter((p) => p.id !== leadFeatured.id)
+    : [];
 
   return (
     <section
@@ -61,10 +60,10 @@ export function ProjectsSection({
             </div>
           ) : error ? (
             <ErrorState message={error} onRetry={onRetry} dark />
-          ) : projects.length === 0 ? (
+          ) : homepageProjects.length === 0 ? (
             <div className="rounded-3xl border border-[#24242b] bg-[#141418] p-10 text-center">
               <p className="text-sm text-neutral-400">
-                No published projects are available right now.
+                No projects are selected for the homepage yet. Browse all projects using the button above.
               </p>
             </div>
           ) : (
@@ -73,9 +72,8 @@ export function ProjectsSection({
                 <Reveal>
                   <ProjectCard
                     project={leadFeatured}
-                    onSelect={setSelectedProject}
                     featuredLayout
-                    parallaxOffset={14}
+                    parallaxOffset={6}
                   />
                 </Reveal>
               )}
@@ -86,8 +84,7 @@ export function ProjectsSection({
                     <Reveal key={project.id} delay={idx * 0.06}>
                       <ProjectCard
                         project={project}
-                        onSelect={setSelectedProject}
-                        parallaxOffset={idx % 2 === 0 ? 12 : -12}
+                        parallaxOffset={idx % 2 === 0 ? 6 : -6}
                       />
                     </Reveal>
                   ))}
@@ -97,11 +94,6 @@ export function ProjectsSection({
           )}
         </div>
       </div>
-
-      <ProjectDetailModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
     </section>
   );
 }

@@ -196,6 +196,7 @@ class PortfolioApiSecurityAndCrudTests(APITestCase):
                 "technologies": ["React", "PostgreSQL"],
                 "gallery_images": [{"image_url": "https://example.com/1.png", "caption": "Home"}],
                 "is_featured": True,
+                "show_on_home": True,
                 "is_published": False,
                 "display_order": 5,
             },
@@ -203,6 +204,7 @@ class PortfolioApiSecurityAndCrudTests(APITestCase):
             HTTP_X_CSRFTOKEN=csrf_token,
         )
         self.assertEqual(create_res.status_code, status.HTTP_201_CREATED)
+        self.assertTrue(create_res.data["show_on_home"])
         project_id = create_res.data["id"]
 
         all_res = self.client.get("/api/v1/projects/?all=true")
@@ -216,6 +218,7 @@ class PortfolioApiSecurityAndCrudTests(APITestCase):
                 "full_description": "Updated description",
                 "technologies": ["React", "Django"],
                 "is_featured": True,
+                "show_on_home": False,
                 "is_published": True,
                 "display_order": 1,
             },
@@ -224,6 +227,10 @@ class PortfolioApiSecurityAndCrudTests(APITestCase):
         )
         self.assertEqual(update_res.status_code, status.HTTP_200_OK)
         self.assertTrue(update_res.data["is_published"])
+        self.assertFalse(update_res.data["show_on_home"])
+
+        home_res = self.client.get("/api/v1/projects/?show_on_home=true")
+        self.assertEqual(home_res.data["count"], 0)
 
         stats_res = self.client.get("/api/v1/admin/stats/")
         self.assertEqual(stats_res.status_code, status.HTTP_200_OK)
@@ -351,5 +358,49 @@ class PortfolioApiSecurityAndCrudTests(APITestCase):
         self.assertEqual(del_res.status_code, status.HTTP_204_NO_CONTENT)
         after_res = self.client.get("/api/v1/cv/")
         self.assertFalse(after_res.data["has_cv"])
+
+    @override_settings(CLOUDINARY_CLOUD_NAME="", CLOUDINARY_API_KEY="", CLOUDINARY_API_SECRET="")
+    def test_video_upload_and_project_video_url(self):
+        csrf_token = self._login_admin()
+
+        bad_video = SimpleUploadedFile("fake.mp4", b"not a real video", content_type="video/mp4")
+        bad_res = self.client.post(
+            "/api/v1/uploads/video/",
+            {"file": bad_video, "folder": "projects"},
+            format="multipart",
+            HTTP_X_CSRFTOKEN=csrf_token,
+        )
+        self.assertEqual(bad_res.status_code, status.HTTP_400_BAD_REQUEST)
+
+        valid_mp4 = SimpleUploadedFile(
+            "demo.mp4",
+            b"\x00\x00\x00\x18ftypmp42\x00\x00\x00\x00mp42isom",
+            content_type="video/mp4",
+        )
+        good_res = self.client.post(
+            "/api/v1/uploads/video/",
+            {"file": valid_mp4, "folder": "projects"},
+            format="multipart",
+            HTTP_X_CSRFTOKEN=csrf_token,
+            HTTP_HOST="127.0.0.1:8000",
+        )
+        self.assertEqual(good_res.status_code, status.HTTP_201_CREATED)
+        self.assertIn("url", good_res.data)
+
+        proj_res = self.client.post(
+            "/api/v1/projects/",
+            {
+                "title": "Screen Recorded Store",
+                "short_description": "Store with video preview",
+                "full_description": "Detailed store notes.",
+                "video_url": good_res.data["url"],
+                "is_published": True,
+                "show_on_home": True,
+            },
+            format="json",
+            HTTP_X_CSRFTOKEN=csrf_token,
+        )
+        self.assertEqual(proj_res.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(proj_res.data["video_url"], good_res.data["url"])
 
 

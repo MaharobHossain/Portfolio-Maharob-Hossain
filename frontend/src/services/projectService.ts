@@ -4,6 +4,7 @@ import { api } from './api';
 export interface ProjectQueryParams {
   all?: boolean;
   featured?: boolean;
+  show_on_home?: boolean;
   search?: string;
   page?: number;
   page_size?: number;
@@ -14,6 +15,7 @@ export const projectService = {
     const query: Record<string, string | number> = {};
     if (params.all) query.all = 'true';
     if (params.featured) query.featured = 'true';
+    if (params.show_on_home) query.show_on_home = 'true';
     if (params.search) query.search = params.search;
     if (params.page) query.page = params.page;
     if (params.page_size) query.page_size = params.page_size;

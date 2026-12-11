@@ -18,6 +18,22 @@ export const uploadService = {
     return response.data;
   },
 
+  async uploadVideo(
+    file: File,
+    folder: 'projects' | 'services' | 'testimonials' | 'general' = 'projects',
+  ): Promise<UploadResponse> {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('folder', folder);
+
+    const response = await api.post<UploadResponse>('/uploads/video/', formData, {
+      headers: {
+        'Content-Type': 'multipart/form-data',
+      },
+    });
+    return response.data;
+  },
+
   async getResume(): Promise<ResumeDocument> {
     const response = await api.get<ResumeDocument>('/cv/');
     return response.data;

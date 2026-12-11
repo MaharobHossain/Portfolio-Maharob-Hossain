@@ -13,8 +13,9 @@ from .serializers import (
     ImageUploadSerializer,
     ResumeDocumentSerializer,
     ResumeUploadSerializer,
+    VideoUploadSerializer,
 )
-from .services import upload_cv_document, upload_image
+from .services import upload_cv_document, upload_image, upload_video
 
 
 class ImageUploadView(APIView):
@@ -27,6 +28,19 @@ class ImageUploadView(APIView):
         uploaded_file = serializer.validated_data["file"]
         folder = serializer.validated_data.get("folder", "general")
         result = upload_image(uploaded_file, folder=folder, request=request)
+        return Response(result, status=status.HTTP_201_CREATED)
+
+
+class VideoUploadView(APIView):
+    permission_classes = [IsAdminUserOnly]
+    parser_classes = [MultiPartParser, FormParser]
+
+    def post(self, request):
+        serializer = VideoUploadSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        uploaded_file = serializer.validated_data["file"]
+        folder = serializer.validated_data.get("folder", "projects")
+        result = upload_video(uploaded_file, folder=folder, request=request)
         return Response(result, status=status.HTTP_201_CREATED)
 
 

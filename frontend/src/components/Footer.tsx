@@ -25,8 +25,8 @@ export function Footer() {
   return (
     <footer className="border-t border-[#24242b] bg-[#09090B] text-white">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <div className="grid gap-10 border-b border-[#24242b] pb-12 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 border-b border-[#24242b] pb-12 sm:grid-cols-2 sm:gap-10 lg:grid-cols-12">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-4">
             <Link to="/" className="inline-block font-display text-4xl tracking-tight text-white sm:text-5xl">
               Maharob Hossain
             </Link>
@@ -43,7 +43,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="lg:col-span-2">
+          <div className="col-span-1 min-w-0 lg:col-span-2">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#ff5a1f]">
               Useful Links
             </p>
@@ -61,7 +61,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="col-span-1 min-w-0 lg:col-span-3">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#ff5a1f]">
               Policies
             </p>
@@ -79,7 +79,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div className="lg:col-span-3">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-3">
             <p className="font-mono text-xs uppercase tracking-[0.18em] text-[#ff5a1f]">
               Follow Us On
             </p>

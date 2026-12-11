@@ -1,3 +1,4 @@
+import { motion, useAnimationControls, useReducedMotion } from 'framer-motion';
 import { Github, Linkedin } from 'lucide-react';
 import { cn } from '../../utils/cn';
 
@@ -66,31 +67,70 @@ export function SocialIcon({ name, className = 'h-4 w-4' }: { name: string; clas
   }
 }
 
+function SocialLinkItem({
+  item,
+  showLabels,
+  compact,
+}: {
+  item: (typeof SOCIAL_LINKS)[number];
+  showLabels: boolean;
+  compact: boolean;
+}) {
+  const controls = useAnimationControls();
+  const shouldReduceMotion = useReducedMotion();
+
+  const triggerBounce = () => {
+    if (shouldReduceMotion) return;
+    void controls.start({
+      y: [0, -7, 0],
+      scale: [1, 1.08, 1],
+      transition: {
+        duration: 0.44,
+        times: [0, 0.45, 1],
+        ease: 'easeInOut',
+      },
+    });
+  };
+
+  return (
+    <motion.a
+      href={item.href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={item.name}
+      title={item.name}
+      animate={controls}
+      onMouseEnter={triggerBounce}
+      onClick={triggerBounce}
+      className={cn(
+        'inline-flex items-center justify-center rounded-full border border-[#26262C] bg-[#141418] text-neutral-300 transition-colors hover:border-[#ff5a1f] hover:bg-[#ff5a1f] hover:text-white',
+        showLabels ? 'h-10 gap-2 px-4 text-xs font-medium' : compact ? 'h-9 w-9' : 'h-10 w-10',
+      )}
+    >
+      <SocialIcon name={item.name} className="h-4 w-4" />
+      {showLabels && <span>{item.name}</span>}
+    </motion.a>
+  );
+}
+
 export function SocialLinksRow({
   showLabels = false,
+  compact = false,
   className,
 }: {
   showLabels?: boolean;
+  compact?: boolean;
   className?: string;
 }) {
   return (
-    <div className={cn('flex flex-wrap items-center gap-3', className)}>
+    <div className={cn('flex flex-wrap items-center', compact ? 'gap-2' : 'gap-3', className)}>
       {SOCIAL_LINKS.map((item) => (
-        <a
+        <SocialLinkItem
           key={item.name}
-          href={item.href}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={item.name}
-          title={item.name}
-          className={cn(
-            'inline-flex items-center justify-center rounded-full border border-[#26262C] bg-[#141418] text-neutral-300 transition-all hover:border-[#ff5a1f] hover:bg-[#ff5a1f] hover:text-white',
-            showLabels ? 'h-10 gap-2 px-4 text-xs font-medium' : 'h-10 w-10',
-          )}
-        >
-          <SocialIcon name={item.name} className="h-4 w-4" />
-          {showLabels && <span>{item.name}</span>}
-        </a>
+          item={item}
+          showLabels={showLabels}
+          compact={compact}
+        />
       ))}
     </div>
   );

@@ -12,6 +12,15 @@ class ImageUploadSerializer(serializers.Serializer):
     )
 
 
+class VideoUploadSerializer(serializers.Serializer):
+    file = serializers.FileField(required=True)
+    folder = serializers.ChoiceField(
+        choices=["projects", "services", "testimonials", "general"],
+        default="projects",
+        required=False,
+    )
+
+
 class ResumeUploadSerializer(serializers.Serializer):
     file = serializers.FileField(required=True)
     title = serializers.CharField(max_length=160, required=False, default="Maharob Hossain CV")

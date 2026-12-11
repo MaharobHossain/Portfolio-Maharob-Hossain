@@ -20,11 +20,13 @@ export interface Project {
   short_description: string;
   full_description: string;
   cover_image: string;
+  video_url: string;
   gallery_images: ProjectGalleryImage[];
   technologies: string[];
   github_url: string;
   live_demo_url: string;
   is_featured: boolean;
+  show_on_home: boolean;
   is_published: boolean;
   display_order: number;
   created_at: string;
@@ -37,11 +39,13 @@ export interface ProjectPayload {
   short_description: string;
   full_description: string;
   cover_image?: string;
+  video_url?: string;
   gallery_images?: ProjectGalleryImage[];
   technologies: string[];
   github_url?: string;
   live_demo_url?: string;
   is_featured: boolean;
+  show_on_home: boolean;
   is_published: boolean;
   display_order: number;
 }

@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ProjectCard } from '../components/ProjectCard';
-import { ProjectDetailModal } from '../components/ProjectDetailModal';
 import { ThreeSceneCanvas } from '../components/three/ThreeSceneCanvas';
 import { ErrorState } from '../components/ui/ErrorState';
 import { CardSkeleton } from '../components/ui/LoadingState';
@@ -19,7 +18,6 @@ export function ProjectsPage() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [search, setSearch] = useState('');
   const [selectedTech, setSelectedTech] = useState('All');
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -136,8 +134,7 @@ export function ProjectsPage() {
                   <ProjectCard
                     key={project.id}
                     project={project}
-                    onSelect={setSelectedProject}
-                    parallaxOffset={idx % 2 === 0 ? 12 : -12}
+                    parallaxOffset={idx % 2 === 0 ? 6 : -6}
                   />
                 ))}
               </div>
@@ -147,11 +144,6 @@ export function ProjectsPage() {
       </section>
 
       <CtaBannerSection />
-
-      <ProjectDetailModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
     </PublicLayout>
   );
 }

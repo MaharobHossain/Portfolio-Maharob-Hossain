@@ -5,6 +5,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { uploadService } from '../services/uploadService';
 import { ResumeDocument } from '../types';
 import { cn } from '../utils/cn';
+import { SocialLinksRow } from './ui/SocialLinksRow';
 
 const NAV_LINKS = [
   { label: 'Home', to: '/' },
@@ -68,7 +69,7 @@ export function Header() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-[74px] lg:px-8">
-        <Link to="/" className="group focus-visible:outline-none">
+        <Link to="/" className="group shrink-0 focus-visible:outline-none">
           <span className="text-sm font-semibold uppercase tracking-[0.14em] text-white transition-colors group-hover:text-[#ff5a1f] sm:text-base">
             MAHAROB HOSSAIN
           </span>
@@ -82,7 +83,7 @@ export function Header() {
               end={item.to === '/'}
               className={({ isActive }) =>
                 cn(
-                  'rounded-full px-4 py-1.5 text-sm font-medium transition-colors',
+                  'rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors xl:px-4',
                   isActive
                     ? 'bg-white/15 text-white'
                     : 'text-neutral-300 hover:bg-white/10 hover:text-white',
@@ -94,12 +95,14 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="relative flex items-center gap-3">
+        <div className="relative flex shrink-0 items-center gap-3">
+          <SocialLinksRow compact className="hidden md:flex" />
+
           {hasCv ? (
             <a
               href={downloadUrl}
               download={resume?.original_filename || true}
-              className="hidden items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#09090B] transition-all hover:bg-[#ff5a1f] hover:text-white sm:inline-flex"
+              className="hidden items-center gap-2 rounded-full bg-[#ff5a1f] px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-white hover:text-[#09090B] sm:inline-flex"
             >
               <span>Download CV</span>
               <Download className="h-4 w-4" />
@@ -109,7 +112,7 @@ export function Header() {
               type="button"
               onClick={handleEmptyCvClick}
               title="CV can be uploaded from the Admin Dashboard"
-              className="hidden items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#09090B] transition-all hover:bg-[#ff5a1f] hover:text-white sm:inline-flex"
+              className="hidden items-center gap-2 rounded-full bg-[#ff5a1f] px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-white hover:text-[#09090B] sm:inline-flex"
             >
               <span>Download CV</span>
               <Download className="h-4 w-4" />
@@ -165,11 +168,14 @@ export function Header() {
                   <ArrowUpRight className="h-4 w-4 opacity-50" />
                 </NavLink>
               ))}
+              <div className="mt-2 border-t border-[#24242b] pt-3">
+                <SocialLinksRow className="justify-center" />
+              </div>
               {hasCv ? (
                 <a
                   href={downloadUrl}
                   download={resume?.original_filename || true}
-                  className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-white text-sm font-semibold text-[#09090B]"
+                  className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#ff5a1f] text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
                 >
                   <span>Download CV</span>
                   <Download className="h-4 w-4" />
@@ -178,7 +184,7 @@ export function Header() {
                 <button
                   type="button"
                   onClick={handleEmptyCvClick}
-                  className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-white text-sm font-semibold text-[#09090B]"
+                  className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#ff5a1f] text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
                 >
                   <span>Download CV</span>
                   <Download className="h-4 w-4" />

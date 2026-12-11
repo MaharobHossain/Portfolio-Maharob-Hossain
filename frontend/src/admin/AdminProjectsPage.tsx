@@ -1,15 +1,21 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  ArrowDown,
+  ArrowUp,
   Edit3,
   ExternalLink,
   Eye,
   EyeOff,
+  Film,
   Github,
+  Home,
+  Images,
   Loader2,
   Plus,
   Search,
   Star,
   Trash2,
+  Upload,
   X,
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
@@ -17,9 +23,11 @@ import { ErrorState } from '../components/ui/ErrorState';
 import { ImageUploadField } from '../components/ui/ImageUploadField';
 import { LoadingSpinner } from '../components/ui/LoadingState';
 import { Modal } from '../components/ui/Modal';
+import { VideoUploadField } from '../components/ui/VideoUploadField';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { AdminLayout } from '../layouts/AdminLayout';
 import { projectService } from '../services/projectService';
+import { uploadService } from '../services/uploadService';
 import { Project, ProjectGalleryImage, ProjectPayload } from '../types';
 import { extractApiError } from '../utils/format';
 
@@ -29,11 +37,13 @@ interface ProjectFormState {
   short_description: string;
   full_description: string;
   cover_image: string;
+  video_url: string;
   technologies: string[];
   gallery_images: ProjectGalleryImage[];
   github_url: string;
   live_demo_url: string;
   is_featured: boolean;
+  show_on_home: boolean;
   is_published: boolean;
   display_order: number;
 }
@@ -44,11 +54,13 @@ const EMPTY_FORM: ProjectFormState = {
   short_description: '',
   full_description: '',
   cover_image: '',
+  video_url: '',
   technologies: [],
   gallery_images: [],
   github_url: '',
   live_demo_url: '',
   is_featured: false,
+  show_on_home: false,
   is_published: true,
   display_order: 0,
 };
@@ -64,8 +76,13 @@ export function AdminProjectsPage() {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [form, setForm] = useState<ProjectFormState>(EMPTY_FORM);
   const [techInput, setTechInput] = useState('');
+
+  const galleryFileRef = useRef<HTMLInputElement | null>(null);
+  const [isUploadingGallery, setIsUploadingGallery] = useState(false);
+  const [galleryUploadError, setGalleryUploadError] = useState<string | null>(null);
   const [newGalleryUrl, setNewGalleryUrl] = useState('');
   const [newGalleryCaption, setNewGalleryCaption] = useState('');
+
   const [formError, setFormError] = useState<string | null>(null);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -92,6 +109,7 @@ export function AdminProjectsPage() {
     setTechInput('');
     setNewGalleryUrl('');
     setNewGalleryCaption('');
+    setGalleryUploadError(null);
     setFormError(null);
     setModalOpen(true);
   };
@@ -104,17 +122,20 @@ export function AdminProjectsPage() {
       short_description: project.short_description,
       full_description: project.full_description,
       cover_image: project.cover_image || '',
+      video_url: project.video_url || '',
       technologies: project.technologies || [],
       gallery_images: project.gallery_images || [],
       github_url: project.github_url || '',
       live_demo_url: project.live_demo_url || '',
       is_featured: project.is_featured,
+      show_on_home: project.show_on_home,
       is_published: project.is_published,
       display_order: project.display_order,
     });
     setTechInput('');
     setNewGalleryUrl('');
     setNewGalleryCaption('');
+    setGalleryUploadError(null);
     setFormError(null);
     setModalOpen(true);
   };
@@ -133,14 +154,60 @@ export function AdminProjectsPage() {
     }));
   };
 
-  const addGalleryImage = () => {
-    if (!newGalleryUrl.trim()) return;
+  const handleGalleryFilesUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.target.files || []);
+    if (files.length === 0) return;
+
+    setIsUploadingGallery(true);
+    setGalleryUploadError(null);
+    const uploadedItems: ProjectGalleryImage[] = [];
+
+    try {
+      for (const file of files) {
+        const res = await uploadService.uploadImage(file, 'projects');
+        const defaultCaption = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+        uploadedItems.push({
+          image_url: res.url,
+          caption: defaultCaption,
+          display_order: 0,
+        });
+      }
+
+      setForm((prev) => {
+        const merged = [...prev.gallery_images, ...uploadedItems].map((item, idx) => ({
+          ...item,
+          display_order: idx,
+        }));
+        return { ...prev, gallery_images: merged };
+      });
+    } catch (err) {
+      setGalleryUploadError(extractApiError(err, 'Failed to upload screenshot image.'));
+      if (uploadedItems.length > 0) {
+        setForm((prev) => ({
+          ...prev,
+          gallery_images: [...prev.gallery_images, ...uploadedItems].map((item, idx) => ({
+            ...item,
+            display_order: idx,
+          })),
+        }));
+      }
+    } finally {
+      setIsUploadingGallery(false);
+      if (galleryFileRef.current) {
+        galleryFileRef.current.value = '';
+      }
+    }
+  };
+
+  const addGalleryByUrl = () => {
+    const cleanedUrl = newGalleryUrl.trim();
+    if (!cleanedUrl) return;
     setForm((prev) => ({
       ...prev,
       gallery_images: [
         ...prev.gallery_images,
         {
-          image_url: newGalleryUrl.trim(),
+          image_url: cleanedUrl,
           caption: newGalleryCaption.trim(),
           display_order: prev.gallery_images.length,
         },
@@ -148,12 +215,38 @@ export function AdminProjectsPage() {
     }));
     setNewGalleryUrl('');
     setNewGalleryCaption('');
+    setGalleryUploadError(null);
+  };
+
+  const updateGalleryCaption = (index: number, caption: string) => {
+    setForm((prev) => ({
+      ...prev,
+      gallery_images: prev.gallery_images.map((item, idx) =>
+        idx === index ? { ...item, caption } : item,
+      ),
+    }));
+  };
+
+  const moveGalleryImage = (index: number, direction: -1 | 1) => {
+    const target = index + direction;
+    setForm((prev) => {
+      if (target < 0 || target >= prev.gallery_images.length) return prev;
+      const copy = [...prev.gallery_images];
+      const [moved] = copy.splice(index, 1);
+      copy.splice(target, 0, moved);
+      return {
+        ...prev,
+        gallery_images: copy.map((item, idx) => ({ ...item, display_order: idx })),
+      };
+    });
   };
 
   const removeGalleryImage = (index: number) => {
     setForm((prev) => ({
       ...prev,
-      gallery_images: prev.gallery_images.filter((_, idx) => idx !== index),
+      gallery_images: prev.gallery_images
+        .filter((_, idx) => idx !== index)
+        .map((item, idx) => ({ ...item, display_order: idx })),
     }));
   };
 
@@ -172,11 +265,16 @@ export function AdminProjectsPage() {
       short_description: form.short_description.trim(),
       full_description: form.full_description.trim(),
       cover_image: form.cover_image.trim(),
+      video_url: form.video_url.trim(),
       technologies: form.technologies,
-      gallery_images: form.gallery_images,
+      gallery_images: form.gallery_images.map((item, idx) => ({
+        ...item,
+        display_order: idx,
+      })),
       github_url: form.github_url.trim(),
       live_demo_url: form.live_demo_url.trim(),
       is_featured: form.is_featured,
+      show_on_home: form.show_on_home,
       is_published: form.is_published,
       display_order: Number(form.display_order) || 0,
     };
@@ -220,6 +318,18 @@ export function AdminProjectsPage() {
     }
   };
 
+  const handleToggleShowOnHome = async (project: Project) => {
+    try {
+      await projectService.update(project.id, {
+        ...project,
+        show_on_home: !project.show_on_home,
+      });
+      await fetchProjects();
+    } catch (err) {
+      setError(extractApiError(err, 'Failed to update homepage visibility.'));
+    }
+  };
+
   const handleDelete = async (project: Project) => {
     if (!window.confirm(`Delete project "${project.title}"? This cannot be undone.`)) {
       return;
@@ -235,7 +345,7 @@ export function AdminProjectsPage() {
   return (
     <AdminLayout
       title="Projects"
-      subtitle="Add, edit, feature, publish, and manage cover/gallery images."
+      subtitle="Add, edit, feature, publish, and manage cover, screenshots, and screen recording videos."
       actions={
         <Button type="button" onClick={openCreateModal} size="sm">
           <Plus className="h-4 w-4" />
@@ -313,6 +423,23 @@ export function AdminProjectsPage() {
                         Featured
                       </span>
                     )}
+                    {project.show_on_home && (
+                      <span className="rounded-full border border-orange-200 bg-orange-50 px-2.5 py-0.5 text-[11px] font-medium text-[#ff5a1f]">
+                        Homepage
+                      </span>
+                    )}
+                    {project.gallery_images?.length > 0 && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F5F5] px-2 py-0.5 font-mono text-[10px] text-[#666666]">
+                        <Images className="h-3 w-3" />
+                        {project.gallery_images.length}
+                      </span>
+                    )}
+                    {project.video_url && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#F5F5F5] px-2 py-0.5 font-mono text-[10px] text-[#666666]">
+                        <Film className="h-3 w-3" />
+                        Video
+                      </span>
+                    )}
                   </div>
                   <p className="mt-1 line-clamp-2 text-sm text-[#666666]">
                     {project.short_description}
@@ -353,6 +480,18 @@ export function AdminProjectsPage() {
                     <ExternalLink className="h-4 w-4" />
                   </a>
                 )}
+                <button
+                  type="button"
+                  onClick={() => handleToggleShowOnHome(project)}
+                  title={project.show_on_home ? 'Remove from Homepage' : 'Show on Homepage'}
+                  className={`flex h-9 w-9 items-center justify-center rounded-lg border transition-colors ${
+                    project.show_on_home
+                      ? 'border-[#ff5a1f] bg-[#ff5a1f] text-white'
+                      : 'border-[#E8E8E8] text-[#666666] hover:border-[#111111]'
+                  }`}
+                >
+                  <Home className="h-4 w-4" />
+                </button>
                 <button
                   type="button"
                   onClick={() => handleToggleFeatured(project)}
@@ -462,56 +601,130 @@ export function AdminProjectsPage() {
           </div>
 
           <ImageUploadField
-            label="Cover Image"
+            label="Cover / Thumbnail Image (Optional)"
             value={form.cover_image}
             onChange={(url) => setForm((prev) => ({ ...prev, cover_image: url }))}
             folder="projects"
+            helperText="Shown on Homepage and Projects cards before hover."
+          />
+
+          <VideoUploadField
+            label="Project Demo Video / Screen Recording (Optional)"
+            value={form.video_url}
+            onChange={(url) => setForm((prev) => ({ ...prev, video_url: url }))}
+            folder="projects"
+            helperText="Plays automatically after screenshots on hover (without scrolling), and is playable on the project detail page."
           />
 
           <div className="space-y-3 rounded-xl border border-[#E8E8E8] bg-[#F5F5F5] p-4">
-            <p className="text-sm font-medium text-[#111111]">Gallery Images (Optional)</p>
-            <ImageUploadField
-              label="Upload or paste gallery image URL"
-              value={newGalleryUrl}
-              onChange={setNewGalleryUrl}
-              folder="projects"
-            />
+            <div>
+              <p className="text-sm font-medium text-[#111111]">
+                Screenshots &amp; Full-Page Gallery (Optional)
+              </p>
+              <p className="text-xs text-[#666666]">
+                Add full-page screenshots (Homepage SS, Product page, etc.). On card hover they
+                scroll smoothly top-to-bottom one by one.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <input
+                ref={galleryFileRef}
+                type="file"
+                multiple
+                accept="image/png,image/jpeg,image/webp,image/gif"
+                onChange={handleGalleryFilesUpload}
+                className="hidden"
+              />
+              <button
+                type="button"
+                onClick={() => galleryFileRef.current?.click()}
+                disabled={isUploadingGallery}
+                className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#111111] px-4 text-xs font-medium text-white transition-colors hover:bg-[#2a2a2a] disabled:opacity-50"
+              >
+                {isUploadingGallery ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <Upload className="h-3.5 w-3.5" />
+                )}
+                {isUploadingGallery
+                  ? 'Uploading Screenshots...'
+                  : 'Upload Screenshots (Single or Multiple)'}
+              </button>
+              <span className="text-xs text-[#666666]">PNG, JPG, WEBP, GIF up to 20 MB each</span>
+            </div>
+
             <div className="flex flex-col gap-2 sm:flex-row">
+              <input
+                type="url"
+                value={newGalleryUrl}
+                onChange={(e) => setNewGalleryUrl(e.target.value)}
+                placeholder="Or paste an image URL"
+                className="flex-1 rounded-lg border border-[#E8E8E8] bg-white px-3 py-2 text-sm focus:border-[#111111] focus:outline-none"
+              />
               <input
                 type="text"
                 value={newGalleryCaption}
                 onChange={(e) => setNewGalleryCaption(e.target.value)}
-                placeholder="Optional image caption"
-                className="flex-1 rounded-lg border border-[#E8E8E8] bg-white px-3 py-2 text-sm focus:border-[#111111] focus:outline-none"
+                placeholder="Label (e.g. Homepage SS)"
+                className="sm:w-44 rounded-lg border border-[#E8E8E8] bg-white px-3 py-2 text-sm focus:border-[#111111] focus:outline-none"
               />
-              <Button type="button" size="sm" variant="outline" onClick={addGalleryImage}>
-                Add to Gallery
+              <Button type="button" size="sm" variant="outline" onClick={addGalleryByUrl}>
+                Add URL
               </Button>
             </div>
+
+            {galleryUploadError && (
+              <p className="text-xs text-red-600">{galleryUploadError}</p>
+            )}
+
             {form.gallery_images.length > 0 && (
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="space-y-2 pt-1">
                 {form.gallery_images.map((item, idx) => (
                   <div
                     key={`${item.image_url}-${idx}`}
-                    className="flex items-center justify-between gap-2 rounded-lg border border-[#E8E8E8] bg-white p-2"
+                    className="flex flex-col gap-2 rounded-xl border border-[#E8E8E8] bg-white p-2.5 sm:flex-row sm:items-center"
                   >
-                    <div className="flex min-w-0 items-center gap-2">
-                      <img
-                        src={item.image_url}
-                        alt={item.caption || 'Gallery item'}
-                        className="h-10 w-12 shrink-0 rounded object-cover"
-                      />
-                      <span className="truncate text-xs text-[#666666]">
-                        {item.caption || item.image_url}
-                      </span>
+                    <img
+                      src={item.image_url}
+                      alt={item.caption || `Gallery #${idx + 1}`}
+                      className="h-14 w-20 shrink-0 rounded-lg border border-[#E8E8E8] object-cover object-top"
+                    />
+                    <input
+                      type="text"
+                      value={item.caption}
+                      onChange={(e) => updateGalleryCaption(idx, e.target.value)}
+                      placeholder="Screen label (e.g. Homepage Full SS)"
+                      className="flex-1 rounded-lg border border-[#E8E8E8] px-3 py-1.5 text-xs text-[#111111] focus:border-[#111111] focus:outline-none"
+                    />
+                    <div className="flex items-center gap-1 self-end sm:self-center">
+                      <button
+                        type="button"
+                        onClick={() => moveGalleryImage(idx, -1)}
+                        disabled={idx === 0}
+                        title="Move up"
+                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E8E8E8] text-[#111111] disabled:opacity-30"
+                      >
+                        <ArrowUp className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => moveGalleryImage(idx, 1)}
+                        disabled={idx === form.gallery_images.length - 1}
+                        title="Move down"
+                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E8E8E8] text-[#111111] disabled:opacity-30"
+                      >
+                        <ArrowDown className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => removeGalleryImage(idx)}
+                        title="Remove screenshot"
+                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-red-200 text-red-600 hover:bg-red-50"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => removeGalleryImage(idx)}
-                      className="rounded p-1 text-red-600 hover:bg-red-50"
-                    >
-                      <X className="h-4 w-4" />
-                    </button>
                   </div>
                 ))}
               </div>
@@ -583,7 +796,7 @@ export function AdminProjectsPage() {
             </div>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <label className="mb-1.5 block text-sm font-medium text-[#111111]">
                 Display Order
@@ -598,6 +811,16 @@ export function AdminProjectsPage() {
                 className="w-full rounded-lg border border-[#E8E8E8] px-3.5 py-2 text-sm focus:border-[#111111] focus:outline-none"
               />
             </div>
+
+            <label className="flex items-center gap-2.5 self-end rounded-lg border border-[#E8E8E8] px-3.5 py-2.5 text-sm">
+              <input
+                type="checkbox"
+                checked={form.show_on_home}
+                onChange={(e) => setForm({ ...form, show_on_home: e.target.checked })}
+                className="h-4 w-4 accent-[#ff5a1f]"
+              />
+              <span>Show on Homepage</span>
+            </label>
 
             <label className="flex items-center gap-2.5 self-end rounded-lg border border-[#E8E8E8] px-3.5 py-2.5 text-sm">
               <input
@@ -634,7 +857,7 @@ export function AdminProjectsPage() {
             >
               Cancel
             </Button>
-            <Button type="submit" disabled={isSaving}>
+            <Button type="submit" disabled={isSaving || isUploadingGallery}>
               {isSaving && <Loader2 className="h-4 w-4 animate-spin" />}
               <span>{editingId ? 'Save Changes' : 'Create Project'}</span>
             </Button>
