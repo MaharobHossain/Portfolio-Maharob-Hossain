@@ -173,21 +173,26 @@ export function ProjectDetailPage() {
               {/* 4. Project Gallery directly below Video (only shown when gallery has images) */}
               {gallery.length > 0 && (
                 <Reveal delay={0.1}>
-                  <div className="grid gap-6 md:grid-cols-2">
-                    {gallery.map((img, idx) => (
-                      <ParallaxCard
-                        key={`${img.image_url}-${idx}`}
-                        parallaxOffset={idx % 2 === 0 ? 6 : -6}
-                        tiltStrength={1.2}
-                      >
-                        <GalleryScrollFrame
-                          image={img}
-                          index={idx}
-                          projectTitle={project.title}
-                          onExpand={() => setLightboxIndex(idx)}
-                        />
-                      </ParallaxCard>
-                    ))}
+                  <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                    {gallery.map((img, idx) => {
+                      const isFullSpan = gallery.length % 2 === 1 && idx === 0;
+                      return (
+                        <ParallaxCard
+                          key={`${img.image_url}-${idx}`}
+                          className={isFullSpan ? 'md:col-span-2' : ''}
+                          parallaxOffset={isFullSpan ? 4 : idx % 2 === 0 ? 6 : -6}
+                          tiltStrength={isFullSpan ? 0.6 : 1.2}
+                        >
+                          <GalleryScrollFrame
+                            image={img}
+                            index={idx}
+                            projectTitle={project.title}
+                            fullWidth={isFullSpan}
+                            onExpand={() => setLightboxIndex(idx)}
+                          />
+                        </ParallaxCard>
+                      );
+                    })}
                   </div>
                 </Reveal>
               )}
