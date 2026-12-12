@@ -1,7 +1,6 @@
 import re
 
 from projects.models import Project
-from services.models import Service
 from testimonials.models import Testimonial
 
 PORTFOLIO_PROFILE = {
@@ -36,10 +35,17 @@ PORTFOLIO_PROFILE = {
         "learners in understanding web design and development fundamentals."
     ),
     "education": (
-        "• Diploma in Engineering in Computer Technology — Kushtia Polytechnic Institute (Completed 2023, CGPA: 3.49)\n"
+        "• Diploma in Engineering in Computer Technology — Kushtia Polytechnic Institute (Completed 2023), "
+        "focused on Problem Solving, Web Design & Development, Data Structures, and Networking Basics.\n"
         "• Industrial Training Bootcamp (React.js & Web Development) — KODEEO LIMITED (Sep 2023 – Dec 2023), "
         "covering React.js, HTML, CSS, JavaScript, and MongoDB."
     ),
+    "services": [
+        ("Custom ERP & CRM", "Tailored business software with role-based dashboards, inventory, billing, CRM pipelines, and analytics."),
+        ("AI & Custom SaaS Solutions", "Multi-tenant SaaS platforms, AI assistants & automation, subscription billing, and scalable APIs."),
+        ("Custom Website", "Modern React, Next.js & TypeScript websites, custom admin CMS, SEO, and responsive UI."),
+        ("Shopify Website & Shopify App", "Custom Shopify Liquid themes, conversion-focused sections, and embedded Polaris & Remix apps."),
+    ],
     "socials": {
         "LinkedIn": "https://www.linkedin.com/in/maharob-hossain-89018a2ab",
         "GitHub": "https://github.com/MaharobHossain",
@@ -63,7 +69,6 @@ def generate_ai_reply(user_message: str) -> str:
     tokens = _tokenize(query)
 
     projects = list(Project.objects.filter(is_published=True).order_by("display_order", "-created_at"))
-    services = list(Service.objects.filter(is_published=True).order_by("display_order", "-created_at"))
     testimonials = list(Testimonial.objects.filter(is_published=True).order_by("display_order", "-created_at"))
 
     # Check if visitor asks about a specific project by title/keyword
@@ -127,12 +132,11 @@ def generate_ai_reply(user_message: str) -> str:
             sections.append("Projects are dynamically managed from the portfolio CMS and can be viewed on /projects.")
 
     # Services & Pricing / Hiring
-    if tokens & {"service", "services", "offer", "build", "hire", "freelance", "available", "availability", "work", "cost", "price", "quote"}:
-        if services:
-            svc_lines = ["Services Maharob offers:"]
-            for s in services[:6]:
-                svc_lines.append(f"• {s.title}: {s.short_description}")
-            sections.append("\n".join(svc_lines))
+    if tokens & {"service", "services", "offer", "build", "hire", "freelance", "available", "availability", "work", "cost", "price", "quote", "erp", "crm", "saas", "shopify"}:
+        svc_lines = ["Services Maharob offers:"]
+        for title, desc in PORTFOLIO_PROFILE["services"]:
+            svc_lines.append(f"• {title}: {desc}")
+        sections.append("\n".join(svc_lines))
         sections.append(PORTFOLIO_PROFILE["availability"])
 
     # Experience

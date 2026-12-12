@@ -9,7 +9,6 @@ import {
   Menu,
   MessageSquare,
   Quote,
-  Wrench,
   X,
 } from 'lucide-react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
@@ -19,7 +18,6 @@ import { cn } from '../utils/cn';
 const ADMIN_NAV = [
   { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/admin/projects', label: 'Projects', icon: FolderKanban },
-  { to: '/admin/services', label: 'Services', icon: Wrench },
   { to: '/admin/testimonials', label: 'Testimonials', icon: Quote },
   { to: '/admin/messages', label: 'Messages', icon: MessageSquare },
   { to: '/admin/chats', label: 'AI Chats', icon: Bot },

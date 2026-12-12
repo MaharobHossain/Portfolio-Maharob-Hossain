@@ -5,7 +5,6 @@ import {
   FolderKanban,
   Mail,
   Quote,
-  Wrench,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ErrorState } from '../components/ui/ErrorState';
@@ -84,29 +83,6 @@ export function AdminDashboardPage() {
               </Link>
 
               <Link
-                to="/admin/services"
-                className="group rounded-2xl border border-[#E8E8E8] bg-white p-6 transition-colors hover:border-[#111111]"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#111111] text-white">
-                    <Wrench className="h-4 w-4" />
-                  </span>
-                  <ArrowUpRight className="h-4 w-4 text-[#666666] group-hover:text-[#111111]" />
-                </div>
-                <p className="mt-5 text-xs font-semibold uppercase tracking-wider text-[#666666]">
-                  Services
-                </p>
-                <div className="mt-2 flex items-baseline gap-3">
-                  <span className="font-display text-5xl text-[#111111]">
-                    {stats.total_services}
-                  </span>
-                  <span className="font-mono text-xs text-[#666666]">
-                    {stats.published_services} published
-                  </span>
-                </div>
-              </Link>
-
-              <Link
                 to="/admin/testimonials"
                 className="group rounded-2xl border border-[#E8E8E8] bg-white p-6 transition-colors hover:border-[#111111]"
               >
@@ -130,31 +106,6 @@ export function AdminDashboardPage() {
               </Link>
 
               <Link
-                to="/admin/messages"
-                className="group rounded-2xl border border-[#E8E8E8] bg-[#111111] p-6 text-white transition-colors hover:bg-neutral-900 sm:col-span-2 xl:col-span-2"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-4">
-                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#111111]">
-                      <Mail className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
-                        Contact Inbox
-                      </p>
-                      <p className="font-display text-4xl text-white">
-                        {stats.unread_messages} Unread Messages
-                      </p>
-                    </div>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-700 px-4 py-2 text-xs font-medium text-neutral-200">
-                    <span>Total received: {stats.total_messages}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </span>
-                </div>
-              </Link>
-
-              <Link
                 to="/admin/chats"
                 className="group rounded-2xl border border-[#E8E8E8] bg-white p-6 transition-colors hover:border-[#111111]"
               >
@@ -173,6 +124,31 @@ export function AdminDashboardPage() {
                   </span>
                   <span className="font-mono text-xs text-[#666666]">
                     {stats.unread_chats} unread
+                  </span>
+                </div>
+              </Link>
+
+              <Link
+                to="/admin/messages"
+                className="group rounded-2xl border border-[#E8E8E8] bg-[#111111] p-6 text-white transition-colors hover:bg-neutral-900 sm:col-span-2 xl:col-span-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex items-center gap-4">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#111111]">
+                      <Mail className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-neutral-400">
+                        Contact Inbox
+                      </p>
+                      <p className="font-display text-4xl text-white">
+                        {stats.unread_messages} Unread Messages
+                      </p>
+                    </div>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-700 px-4 py-2 text-xs font-medium text-neutral-200">
+                    <span>Total received: {stats.total_messages}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </span>
                 </div>
               </Link>
