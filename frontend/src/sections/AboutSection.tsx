@@ -35,7 +35,7 @@ const ABOUT_PILLARS = [
     title: 'Experience & Foundations',
     subtitle: 'Softvence Agency · Kushtia Polytechnic',
     description:
-      'Frontend Developer at Softvence Agency, former Web Designer Trainer at Simec Institute, and Computer Tech Diploma graduate (CGPA 3.49).',
+      'Frontend Developer at Softvence Agency, former Web Designer Trainer at Simec Institute, and Computer Technology Diploma graduate.',
   },
 ];
 

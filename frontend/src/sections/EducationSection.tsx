@@ -36,13 +36,25 @@ export function EducationSection() {
                   </p>
                 </div>
 
-                <div className="mt-8 flex items-center justify-between border-t border-[#24242b] pt-5">
-                  <span className="font-mono text-xs uppercase tracking-wider text-neutral-400">
-                    Academic Standing
-                  </span>
-                  <span className="rounded-full bg-white px-4 py-1.5 font-mono text-xs font-semibold text-[#09090B]">
-                    CGPA: 3.49
-                  </span>
+                <div className="mt-8 border-t border-[#24242b] pt-5">
+                  <p className="mb-3 font-mono text-xs uppercase tracking-wider text-neutral-400">
+                    Core Focus
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {[
+                      'Problem Solving',
+                      'Web Design & Development',
+                      'Data Structures',
+                      'Networking Basics',
+                    ].map((topic) => (
+                      <span
+                        key={topic}
+                        className="rounded-full border border-[#26262C] bg-[#0e0e12] px-3 py-1 font-mono text-xs text-neutral-200"
+                      >
+                        {topic}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </ParallaxCard>
