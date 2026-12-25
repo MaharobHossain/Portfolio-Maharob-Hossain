@@ -1,5 +1,10 @@
+import mimetypes
+import re
+from urllib.error import URLError
+from urllib.request import Request, urlopen
+
 from django.core.files.storage import default_storage
-from django.http import FileResponse, Http404, HttpResponseRedirect
+from django.http import FileResponse, Http404, HttpResponse, HttpResponseRedirect
 from rest_framework import status
 from rest_framework.parsers import FormParser, MultiPartParser
 from rest_framework.permissions import AllowAny
@@ -15,7 +20,12 @@ from .serializers import (
     ResumeUploadSerializer,
     VideoUploadSerializer,
 )
-from .services import upload_cv_document, upload_image, upload_video
+from .services import (
+    build_cloudinary_download_url,
+    upload_cv_document,
+    upload_image,
+    upload_video,
+)
 
 
 class ImageUploadView(APIView):
@@ -75,12 +85,32 @@ class ResumeDownloadView(APIView):
         if not doc or not doc.file_url:
             raise Http404("CV has not been uploaded yet.")
 
+        ext = (doc.file_format or "pdf").lower()
+        raw_filename = doc.original_filename or f"Maharob_Hossain_CV.{ext}"
+        safe_filename = re.sub(r'["\r\n]+', "", raw_filename).strip() or f"Maharob_Hossain_CV.{ext}"
+
         if doc.local_path and default_storage.exists(doc.local_path):
             file_handle = default_storage.open(doc.local_path, "rb")
-            filename = doc.original_filename or f"Maharob_Hossain_CV.{doc.file_format.lower() or 'pdf'}"
-            return FileResponse(file_handle, as_attachment=True, filename=filename)
+            return FileResponse(file_handle, as_attachment=True, filename=safe_filename)
 
-        return HttpResponseRedirect(doc.file_url)
+        signed_url = build_cloudinary_download_url(doc.file_url, ext)
+        target_url = signed_url or doc.file_url
+
+        try:
+            upstream_req = Request(target_url, headers={"User-Agent": "Portfolio-CV-Downloader/1.0"})
+            with urlopen(upstream_req, timeout=15) as upstream_res:
+                file_bytes = upstream_res.read()
+                content_type = (
+                    upstream_res.headers.get_content_type()
+                    or mimetypes.guess_type(safe_filename)[0]
+                    or "application/octet-stream"
+                )
+            response = HttpResponse(file_bytes, content_type=content_type)
+            response["Content-Disposition"] = f'attachment; filename="{safe_filename}"'
+            response["Cache-Control"] = "no-store"
+            return response
+        except (URLError, TimeoutError, ValueError, OSError):
+            return HttpResponseRedirect(target_url)
 
 
 class ResumeUploadView(APIView):

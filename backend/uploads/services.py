@@ -1,10 +1,13 @@
 import io
 import os
+import re
 import uuid
 from pathlib import Path
+from urllib.parse import unquote
 
 import cloudinary
 import cloudinary.uploader
+import cloudinary.utils
 from django.conf import settings
 from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
@@ -257,6 +260,52 @@ def upload_video(uploaded_file, folder: str = "projects", request=None) -> dict:
     }
 
 
+def build_cloudinary_download_url(file_url: str, fallback_format: str = "") -> str | None:
+    """
+    Generate a signed Cloudinary download URL so PDFs stored under either
+    /image/upload/ or /raw/upload/ download reliably without public ACL 401 blocks.
+    """
+    if not file_url or not is_cloudinary_configured():
+        return None
+
+    match = re.match(
+        r"^https?://res\.cloudinary\.com/[^/]+/(image|raw|video)/upload/(?:v\d+/)?([^?#]+)",
+        file_url.strip(),
+    )
+    if not match:
+        return None
+
+    resource_type = match.group(1)
+    asset_path = unquote(match.group(2))
+
+    cloudinary.config(
+        cloud_name=settings.CLOUDINARY_CLOUD_NAME,
+        api_key=settings.CLOUDINARY_API_KEY,
+        api_secret=settings.CLOUDINARY_API_SECRET,
+        secure=True,
+    )
+
+    if resource_type == "raw":
+        public_id = asset_path
+        fmt = ""
+    else:
+        stem, dot, ext = asset_path.rpartition(".")
+        if dot and ext:
+            public_id = stem
+            fmt = ext.lower()
+        else:
+            public_id = asset_path
+            fmt = (fallback_format or "").strip().lower()
+
+    return cloudinary.utils.private_download_url(
+        public_id,
+        fmt,
+        resource_type=resource_type,
+        type="upload",
+        attachment=True,
+    )
+
+
 def upload_cv_document(uploaded_file, request=None) -> dict:
     """Upload validated CV file (PDF, PNG, JPG, WEBP, DOC, DOCX) to Cloudinary or local media."""
     ext, original_filename = validate_cv_file(uploaded_file)
@@ -270,12 +319,20 @@ def upload_cv_document(uploaded_file, request=None) -> dict:
             api_secret=settings.CLOUDINARY_API_SECRET,
             secure=True,
         )
+        # Upload PDF/DOC/DOCX as 'raw' so Cloudinary never blocks delivery with PDF ACL errors
+        is_image = ext in {".png", ".jpg", ".jpeg", ".webp"}
+        upload_kwargs = {
+            "folder": "maharob-portfolio/cv",
+            "resource_type": "image" if is_image else "raw",
+            "unique_filename": True,
+        }
+        if not is_image:
+            upload_kwargs["public_id"] = f"{uuid.uuid4().hex}{ext}"
+
         try:
             result = cloudinary.uploader.upload(
                 io.BytesIO(raw_bytes),
-                folder="maharob-portfolio/cv",
-                resource_type="auto",
-                unique_filename=True,
+                **upload_kwargs,
             )
         except Exception as exc:
             raise ValidationError({"file": f"Cloud CV upload failed: {exc}"})
