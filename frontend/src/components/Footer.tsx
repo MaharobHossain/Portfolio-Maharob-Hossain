@@ -16,7 +16,7 @@ const POLICY_LINKS = [
 ];
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
+  const copyrightYear = Math.max(2027, new Date().getFullYear());
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -90,7 +90,7 @@ export function Footer() {
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-4 text-xs text-neutral-400">
-            <span>&copy; {currentYear} Maharob Hossain. All rights reserved.</span>
+            <span>&copy; {copyrightYear} Maharob Hossain. All rights reserved.</span>
           </div>
 
           <button
