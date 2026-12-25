@@ -70,7 +70,7 @@ export function Header() {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:h-[74px] lg:px-8">
         <Link to="/" className="group shrink-0 focus-visible:outline-none">
-          <span className="text-sm font-semibold uppercase tracking-[0.14em] text-[#ff5a1f] transition-colors group-hover:text-white sm:text-base">
+          <span className="text-sm font-semibold uppercase tracking-[0.14em] text-white transition-colors group-hover:text-[#ff5a1f] sm:text-base">
             MAHAROB HOSSAIN
           </span>
         </Link>
@@ -96,7 +96,7 @@ export function Header() {
         </nav>
 
         <div className="relative flex shrink-0 items-center gap-3">
-          <SocialLinksRow compact accent="orange" className="hidden md:flex" />
+          <SocialLinksRow compact className="hidden md:flex" />
 
           {hasCv ? (
             <a
@@ -169,7 +169,7 @@ export function Header() {
                 </NavLink>
               ))}
               <div className="mt-2 border-t border-[#24242b] pt-3">
-                <SocialLinksRow accent="orange" className="justify-center" />
+                <SocialLinksRow className="justify-center" />
               </div>
               {hasCv ? (
                 <a
