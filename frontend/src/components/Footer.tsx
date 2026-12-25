@@ -84,7 +84,7 @@ export function Footer() {
               Follow Us On
             </p>
             <p className="mt-3 text-sm text-neutral-400">Connect with me</p>
-            <SocialLinksRow className="mt-4" />
+            <SocialLinksRow accent="orange" className="mt-4" />
           </div>
         </div>
 

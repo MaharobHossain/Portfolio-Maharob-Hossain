@@ -3,7 +3,6 @@ import { ArrowLeft, ArrowUpRight, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ProjectCard } from '../components/ProjectCard';
 import { ThreeSceneCanvas } from '../components/three/ThreeSceneCanvas';
-import { ErrorState } from '../components/ui/ErrorState';
 import { CardSkeleton } from '../components/ui/LoadingState';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
@@ -71,7 +70,7 @@ export function ProjectsPage() {
             </Link>
             <Link
               to="/contact"
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-[#ff5a1f] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#e14a12]"
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-[#ff5a1f] px-5 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
             >
               <span>Contact Me</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -122,11 +121,25 @@ export function ProjectsPage() {
                 <CardSkeleton dark />
                 <CardSkeleton dark />
               </div>
-            ) : error ? (
-              <ErrorState message={error} onRetry={loadProjects} dark />
-            ) : filteredProjects.length === 0 ? (
-              <div className="rounded-3xl border border-[#24242b] bg-[#141418] p-10 text-center text-sm text-neutral-400">
-                No projects match your current filter.
+            ) : error || filteredProjects.length === 0 ? (
+              <div className="rounded-3xl border border-[#24242b] bg-[#141418] p-10 text-center">
+                <p className="font-display text-2xl text-white sm:text-3xl">
+                  {error ? 'Projects Coming Very Soon' : 'No Matching Projects'}
+                </p>
+                <p className="mx-auto mt-2 max-w-md text-sm text-neutral-400">
+                  {error
+                    ? 'New projects will be added and showcased here very soon.'
+                    : 'No projects match your current filter.'}
+                </p>
+                {error && (
+                  <button
+                    type="button"
+                    onClick={loadProjects}
+                    className="mt-5 inline-flex h-10 items-center justify-center rounded-full bg-[#ff5a1f] px-5 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
+                  >
+                    Refresh
+                  </button>
+                )}
               </div>
             ) : (
               <div className="grid gap-6 md:grid-cols-2">

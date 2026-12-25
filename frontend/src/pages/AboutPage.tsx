@@ -69,14 +69,14 @@ export function AboutPage() {
                 <div className="mt-8 flex flex-wrap gap-3">
                   <Link
                     to="/projects"
-                    className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-[#09090B] transition-colors hover:bg-[#ff5a1f] hover:text-white"
+                    className="inline-flex h-12 items-center gap-2 rounded-full bg-[#ff5a1f] px-6 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
                   >
                     <span>Explore Projects</span>
                     <ArrowUpRight className="h-4 w-4" />
                   </Link>
                   <Link
                     to="/contact"
-                    className="inline-flex h-12 items-center gap-2 rounded-full bg-[#ff5a1f] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#e14a12]"
+                    className="inline-flex h-12 items-center gap-2 rounded-full bg-[#ff5a1f] px-6 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
                   >
                     <span>Contact Me</span>
                     <ArrowUpRight className="h-4 w-4" />

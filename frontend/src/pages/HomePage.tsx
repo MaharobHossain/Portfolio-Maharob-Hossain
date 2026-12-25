@@ -10,7 +10,7 @@ import { TestimonialsSection } from '../sections/TestimonialsSection';
 
 export function HomePage() {
   useDocumentTitle('Maharob Hossain — Full-Stack Developer & Shopify Expert');
-  const { projects, testimonials, isLoading, error, refetch } = usePortfolioData();
+  const { projects, testimonials, isLoading, error } = usePortfolioData();
 
   return (
     <PublicLayout>
@@ -20,7 +20,6 @@ export function HomePage() {
         projects={projects}
         isLoading={isLoading}
         error={error}
-        onRetry={refetch}
       />
       <ServicesSection showViewAll />
       <TestimonialsSection testimonials={testimonials} isLoading={isLoading} />

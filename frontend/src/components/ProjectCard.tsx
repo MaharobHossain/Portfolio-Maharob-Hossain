@@ -92,7 +92,7 @@ export function ProjectCard({
                 href={project.github_url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#2a2a33] px-4 py-2 text-xs font-medium text-white transition-colors hover:border-white hover:bg-white hover:text-[#09090B]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#ff5a1f] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
               >
                 <Github className="h-3.5 w-3.5" />
                 <span>GitHub</span>
@@ -104,7 +104,7 @@ export function ProjectCard({
                 href={project.live_demo_url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#ff5a1f] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#e14a12]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#ff5a1f] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 <span>Live Demo</span>

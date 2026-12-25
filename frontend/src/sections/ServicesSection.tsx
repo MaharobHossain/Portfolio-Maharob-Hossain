@@ -33,7 +33,7 @@ export function ServicesSection({ showViewAll = true }: ServicesSectionProps) {
                 {showViewAll && (
                   <Link
                     to="/services"
-                    className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-[#09090B] transition-colors hover:bg-[#ff5a1f] hover:text-white"
+                    className="inline-flex h-11 items-center gap-2 rounded-full bg-[#ff5a1f] px-5 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
                   >
                     <span>Explore Services</span>
                     <ArrowUpRight className="h-4 w-4" />

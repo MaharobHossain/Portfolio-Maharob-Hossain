@@ -233,7 +233,7 @@ export function ContactSection() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#ff5a1f] px-7 text-sm font-semibold text-white transition-all hover:bg-[#e14a12] disabled:opacity-50 sm:w-auto"
+                      className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#ff5a1f] px-7 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B] disabled:opacity-50 sm:w-auto"
                     >
                       {isSubmitting ? (
                         <>

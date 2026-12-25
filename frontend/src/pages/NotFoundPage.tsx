@@ -21,7 +21,7 @@ export function NotFoundPage() {
           </p>
           <Link
             to="/"
-            className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-[#ff5a1f] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#e14a12]"
+            className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-[#ff5a1f] px-7 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Return Home</span>

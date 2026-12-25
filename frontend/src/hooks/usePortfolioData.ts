@@ -22,14 +22,25 @@ export function usePortfolioData(): PortfolioDataState {
     setIsLoading(true);
     setError(null);
     try {
-      const [projectsRes, testimonialsRes] = await Promise.all([
+      const [projectsResult, testimonialsResult] = await Promise.allSettled([
         projectService.list({ page_size: 50 }),
         testimonialService.list({ page_size: 50 }),
       ]);
-      setProjects(projectsRes.results);
-      setTestimonials(testimonialsRes.results);
-    } catch (err) {
-      setError(extractApiError(err, 'Unable to load portfolio content from server.'));
+
+      if (projectsResult.status === 'fulfilled') {
+        setProjects(projectsResult.value.results);
+      } else {
+        setError(
+          extractApiError(
+            projectsResult.reason,
+            'Projects will be available very soon.',
+          ),
+        );
+      }
+
+      if (testimonialsResult.status === 'fulfilled') {
+        setTestimonials(testimonialsResult.value.results);
+      }
     } finally {
       setIsLoading(false);
     }

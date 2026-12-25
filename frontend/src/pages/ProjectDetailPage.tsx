@@ -74,7 +74,7 @@ export function ProjectDetailPage() {
 
             <Link
               to="/contact"
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-[#ff5a1f] px-5 text-xs font-semibold text-white transition-colors hover:bg-[#e14a12]"
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-[#ff5a1f] px-5 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
             >
               <span>Discuss a Similar Project</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -95,7 +95,7 @@ export function ProjectDetailPage() {
               <div className="text-center">
                 <Link
                   to="/projects"
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-[#09090B]"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#ff5a1f] px-6 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   <span>Browse All Projects</span>
@@ -119,7 +119,7 @@ export function ProjectDetailPage() {
                         href={project.live_demo_url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex h-12 items-center gap-2 rounded-full bg-[#ff5a1f] px-7 text-sm font-semibold text-white transition-colors hover:bg-[#e14a12]"
+                        className="inline-flex h-12 items-center gap-2 rounded-full bg-[#ff5a1f] px-7 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
                       >
                         <ExternalLink className="h-4 w-4" />
                         <span>Open Live Demo</span>
@@ -130,7 +130,7 @@ export function ProjectDetailPage() {
                         href={project.github_url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex h-12 items-center gap-2 rounded-full border border-[#2a2a33] bg-[#141418] px-7 text-sm font-medium text-white transition-colors hover:border-white hover:bg-white hover:text-[#09090B]"
+                        className="inline-flex h-12 items-center gap-2 rounded-full bg-[#ff5a1f] px-7 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
                       >
                         <Github className="h-4 w-4" />
                         <span>View Source on GitHub</span>
@@ -247,10 +247,10 @@ export function ProjectDetailPage() {
                             href={project.live_demo_url}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex h-10 items-center justify-between rounded-xl border border-[#26262C] bg-[#0e0e12] px-4 text-xs font-medium text-white transition-colors hover:border-[#ff5a1f]"
+                            className="group/link inline-flex h-10 items-center justify-between rounded-xl bg-[#ff5a1f] px-4 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
                           >
                             <span>Live Website</span>
-                            <ExternalLink className="h-3.5 w-3.5 text-[#ff5a1f]" />
+                            <ExternalLink className="h-3.5 w-3.5" />
                           </a>
                         )}
                         {project.github_url && (
@@ -258,15 +258,15 @@ export function ProjectDetailPage() {
                             href={project.github_url}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex h-10 items-center justify-between rounded-xl border border-[#26262C] bg-[#0e0e12] px-4 text-xs font-medium text-white transition-colors hover:border-[#ff5a1f]"
+                            className="group/link inline-flex h-10 items-center justify-between rounded-xl bg-[#ff5a1f] px-4 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
                           >
                             <span>GitHub Repository</span>
-                            <Github className="h-3.5 w-3.5 text-[#ff5a1f]" />
+                            <Github className="h-3.5 w-3.5" />
                           </a>
                         )}
                         <Link
                           to="/contact"
-                          className="inline-flex h-10 items-center justify-between rounded-xl bg-[#ff5a1f] px-4 text-xs font-semibold text-white transition-colors hover:bg-[#e14a12]"
+                          className="inline-flex h-10 items-center justify-between rounded-xl bg-[#ff5a1f] px-4 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
                         >
                           <span>Request Similar Build</span>
                           <ArrowUpRight className="h-3.5 w-3.5" />

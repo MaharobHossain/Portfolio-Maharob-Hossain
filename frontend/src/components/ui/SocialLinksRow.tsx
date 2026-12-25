@@ -71,10 +71,12 @@ function SocialLinkItem({
   item,
   showLabels,
   compact,
+  accent,
 }: {
   item: (typeof SOCIAL_LINKS)[number];
   showLabels: boolean;
   compact: boolean;
+  accent: 'default' | 'orange';
 }) {
   const controls = useAnimationControls();
   const shouldReduceMotion = useReducedMotion();
@@ -103,7 +105,10 @@ function SocialLinkItem({
       onMouseEnter={triggerBounce}
       onClick={triggerBounce}
       className={cn(
-        'inline-flex items-center justify-center rounded-full border border-[#26262C] bg-[#141418] text-neutral-300 transition-colors hover:border-[#ff5a1f] hover:bg-[#ff5a1f] hover:text-white',
+        'inline-flex items-center justify-center rounded-full border bg-[#141418] transition-colors hover:border-[#ff5a1f] hover:bg-[#ff5a1f] hover:text-white',
+        accent === 'orange'
+          ? 'border-[#ff5a1f]/50 text-[#ff5a1f]'
+          : 'border-[#26262C] text-neutral-300',
         showLabels ? 'h-10 gap-2 px-4 text-xs font-medium' : compact ? 'h-9 w-9' : 'h-10 w-10',
       )}
     >
@@ -116,10 +121,12 @@ function SocialLinkItem({
 export function SocialLinksRow({
   showLabels = false,
   compact = false,
+  accent = 'default',
   className,
 }: {
   showLabels?: boolean;
   compact?: boolean;
+  accent?: 'default' | 'orange';
   className?: string;
 }) {
   return (
@@ -130,6 +137,7 @@ export function SocialLinksRow({
           item={item}
           showLabels={showLabels}
           compact={compact}
+          accent={accent}
         />
       ))}
     </div>

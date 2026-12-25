@@ -1,7 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { ProjectCard } from '../components/ProjectCard';
-import { ErrorState } from '../components/ui/ErrorState';
 import { CardSkeleton } from '../components/ui/LoadingState';
 import { Reveal } from '../components/ui/Reveal';
 import { SectionHeading } from '../components/ui/SectionHeading';
@@ -11,14 +10,12 @@ interface ProjectsSectionProps {
   projects: Project[];
   isLoading: boolean;
   error: string | null;
-  onRetry: () => void;
 }
 
 export function ProjectsSection({
   projects,
   isLoading,
   error,
-  onRetry,
 }: ProjectsSectionProps) {
   const homepageProjects = projects.filter((p) => p.show_on_home);
   const leadFeatured =
@@ -43,7 +40,7 @@ export function ProjectsSection({
             <div className="flex flex-wrap gap-3">
               <Link
                 to="/projects"
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-[#09090B] transition-colors hover:bg-[#ff5a1f] hover:text-white"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-[#ff5a1f] px-5 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
               >
                 <span>View All Projects</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -58,12 +55,15 @@ export function ProjectsSection({
               <CardSkeleton dark />
               <CardSkeleton dark />
             </div>
-          ) : error ? (
-            <ErrorState message={error} onRetry={onRetry} dark />
-          ) : homepageProjects.length === 0 ? (
+          ) : error || homepageProjects.length === 0 ? (
             <div className="rounded-3xl border border-[#24242b] bg-[#141418] p-10 text-center">
-              <p className="text-sm text-neutral-400">
-                No projects are selected for the homepage yet. Browse all projects using the button above.
+              <p className="font-display text-2xl text-white sm:text-3xl">
+                Projects Coming Very Soon
+              </p>
+              <p className="mx-auto mt-2 max-w-md text-sm text-neutral-400">
+                {error
+                  ? 'Featured projects will be added here very soon.'
+                  : 'No projects are selected for the homepage yet. Browse all projects using the button above.'}
               </p>
             </div>
           ) : (

@@ -72,16 +72,17 @@ export function AboutSection() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   to="/about"
-                  className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-sm font-semibold text-[#09090B] transition-colors hover:bg-[#ff5a1f] hover:text-white"
+                  className="inline-flex h-12 items-center gap-2 rounded-full bg-[#ff5a1f] px-6 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
                 >
                   <span>Full Bio, Skills &amp; Experience</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/contact"
-                  className="inline-flex h-12 items-center gap-2 rounded-full border border-[#26262C] bg-[#141418] px-6 text-sm font-medium text-white transition-colors hover:border-[#ff5a1f]"
+                  className="inline-flex h-12 items-center gap-2 rounded-full bg-[#ff5a1f] px-6 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
                 >
                   <span>Contact Me</span>
+                  <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </div>
             </Reveal>

@@ -73,7 +73,7 @@ export function PolicyPageTemplate({
             </div>
             <Link
               to="/contact"
-              className="inline-flex h-11 items-center gap-2 rounded-full bg-[#ff5a1f] px-6 text-sm font-semibold text-white transition-colors hover:bg-[#e14a12]"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-[#ff5a1f] px-6 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
             >
               <span>Contact Me</span>
               <ArrowUpRight className="h-4 w-4" />

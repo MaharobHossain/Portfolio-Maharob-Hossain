@@ -30,14 +30,14 @@ export function CtaBannerSection() {
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
             <Link
               to="/contact"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-[#ff5a1f] px-8 text-sm font-semibold text-white transition-all hover:bg-[#e14a12]"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-[#ff5a1f] px-8 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
             >
               <span>Contact Me</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <Link
               to="/services"
-              className="inline-flex h-12 items-center gap-2 rounded-full border border-white/20 bg-white/5 px-8 text-sm font-medium text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#09090B]"
+              className="inline-flex h-12 items-center gap-2 rounded-full bg-[#ff5a1f] px-8 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
             >
               <span>View Services</span>
             </Link>

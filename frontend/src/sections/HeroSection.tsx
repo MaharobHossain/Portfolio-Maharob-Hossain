@@ -87,14 +87,14 @@ export function HeroSection() {
                   <div className="mt-5 flex flex-wrap gap-3 lg:justify-end">
                     <Link
                       to="/contact"
-                      className="inline-flex h-11 items-center gap-2 rounded-full bg-[#ff5a1f] px-6 text-sm font-semibold text-white transition-all hover:bg-[#e14a12]"
+                      className="inline-flex h-11 items-center gap-2 rounded-full bg-[#ff5a1f] px-6 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
                     >
                       <span>Contact Me</span>
                       <ArrowUpRight className="h-4 w-4" />
                     </Link>
                     <Link
                       to="/projects"
-                      className="inline-flex h-11 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-6 text-sm font-medium text-white backdrop-blur-md transition-colors hover:bg-white hover:text-[#09090B]"
+                      className="inline-flex h-11 items-center gap-2 rounded-full bg-[#ff5a1f] px-6 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
                     >
                       <span>Explore Projects</span>
                     </Link>

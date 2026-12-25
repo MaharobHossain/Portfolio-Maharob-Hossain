@@ -168,7 +168,7 @@ export function TestimonialsSection({
 
               <Link
                 to="/contact"
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-[#26262C] bg-[#141418] px-5 text-sm font-medium text-white transition-colors hover:border-[#ff5a1f]"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-[#ff5a1f] px-5 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#09090B]"
               >
                 <span>Work With Me</span>
                 <ArrowUpRight className="h-4 w-4" />
