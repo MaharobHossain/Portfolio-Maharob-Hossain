@@ -19,6 +19,9 @@ const AdminLoginPage = lazy(() =>
 const AdminDashboardPage = lazy(() =>
   import('../admin/AdminDashboardPage').then((m) => ({ default: m.AdminDashboardPage })),
 );
+const AdminAnalyticsPage = lazy(() =>
+  import('../admin/AdminAnalyticsPage').then((m) => ({ default: m.AdminAnalyticsPage })),
+);
 const AdminProjectsPage = lazy(() =>
   import('../admin/AdminProjectsPage').then((m) => ({ default: m.AdminProjectsPage })),
 );
@@ -64,6 +67,14 @@ export function AppRouter() {
           element={
             <ProtectedRoute>
               <AdminDashboardPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/analytics"
+          element={
+            <ProtectedRoute>
+              <AdminAnalyticsPage />
             </ProtectedRoute>
           }
         />

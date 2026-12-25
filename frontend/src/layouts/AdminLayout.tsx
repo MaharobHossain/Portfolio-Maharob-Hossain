@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   ArrowUpRight,
+  BarChart3,
   Bot,
   FileText,
   FolderKanban,
@@ -17,6 +18,7 @@ import { cn } from '../utils/cn';
 
 const ADMIN_NAV = [
   { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/admin/analytics', label: 'Analytics', icon: BarChart3 },
   { to: '/admin/projects', label: 'Projects', icon: FolderKanban },
   { to: '/admin/testimonials', label: 'Testimonials', icon: Quote },
   { to: '/admin/messages', label: 'Messages', icon: MessageSquare },

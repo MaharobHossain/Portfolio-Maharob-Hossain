@@ -185,3 +185,57 @@ export interface ResumeDocument {
   storage: string;
   updated_at: string | null;
 }
+
+export type AnalyticsRange = 'today' | '7d' | 'month' | 'year';
+
+export interface AnalyticsTimePoint {
+  key: string;
+  label: string;
+  full_label: string;
+  visitors: number;
+  page_views: number;
+}
+
+export interface AnalyticsPageMetric {
+  path: string;
+  views: number;
+  visitors: number;
+}
+
+export interface AnalyticsClickMetric {
+  label: string;
+  target_path: string;
+  clicks: number;
+}
+
+export interface AnalyticsDimensionMetric {
+  name: string;
+  visitors: number;
+}
+
+export interface AnalyticsSystemMetric {
+  name: string;
+  kind: 'Browser' | 'Operating system';
+  visitors: number;
+}
+
+export interface AnalyticsReport {
+  range: AnalyticsRange;
+  summary: {
+    online_now: number;
+    visitors: number;
+    new_visitors: number;
+    page_views: number;
+    visits: number;
+    clicks: number;
+    avg_visit_seconds: number;
+    bounce_rate: number;
+  };
+  visitors_over_time: AnalyticsTimePoint[];
+  most_viewed_pages: AnalyticsPageMetric[];
+  most_clicked: AnalyticsClickMetric[];
+  traffic_sources: AnalyticsDimensionMetric[];
+  locations: AnalyticsDimensionMetric[];
+  devices: AnalyticsDimensionMetric[];
+  browsers_and_systems: AnalyticsSystemMetric[];
+}

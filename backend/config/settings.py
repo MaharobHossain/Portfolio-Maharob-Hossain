@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     "contact",
     "uploads",
     "chat",
+    "analytics",
 ]
 
 MIDDLEWARE = [

@@ -19,6 +19,7 @@ urlpatterns = [
     path("api/v1/", include("contact.urls")),
     path("api/v1/", include("uploads.urls")),
     path("api/v1/", include("chat.urls")),
+    path("api/v1/", include("analytics.urls")),
 ]
 
 if settings.DEBUG:
